@@ -18,7 +18,7 @@ This repository successfully replicates key figures from the paper, ensuring exa
 * **`TagEstimation_Fig5.m`**: Beampattern of the joint beamforming scheme for tag estimation by LS (J.B.LS).
   * **`fig6a_updated.m` & `fig6b_updated.m`**: LS Estimation Error versus UE SINR Threshold ($\gamma_{uth}$) and Transmit Power ($P_T$).
 <img width="822" height="607" alt="Fig 5" src="https://github.com/user-attachments/assets/3fc999bf-e883-4f04-a6a2-2a6cfeed54ed" />
-<img width="718" height="297" alt="Fig 6b" src="https://github.com/user-attachments/assets/52884583-fe2e-4cc9-9509-a16c55615873" />
+<img width="711" height="503" alt="fig6a" src="https://github.com/user-attachments/assets/853bfb87-e517-45e2-aaf8-2c41be7dce1b" />
 <img width="718" height="297" alt="Fig 6b" src="https://github.com/user-attachments/assets/62d45c7e-02dc-4457-b98e-2733be2d71cf" />
 
     
