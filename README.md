@@ -1,74 +1,163 @@
 # B-ISAC: Backscatter Integrated Sensing and Communication
 
-This repository contains MATLAB implementations to accurately replicate the optimization frameworks and numerical simulation plots from the research paper **"B-ISAC: Backscatter Integrated Sensing and Communication for IoE Applications."** The codebase focuses on Joint Beamforming designs for different task modes, utilizing Semidefinite Relaxation (SDR) and Convex Optimization (CVX) to solve highly non-convex problems associated with tag detection and estimation.
+MATLAB implementations and simulation plots for a final-year project on
+Integrated Sensing and Communication (ISAC). The repository is organized into
+two independent tracks:
 
-## 📊 Replicated Figures & Scripts
+1. A terrestrial implementation of the B-ISAC paper.
+2. A UAV/NTN extension of its Stage 2 least-squares (LS) estimation problem.
 
-This repository successfully replicates key figures from the paper, ensuring exact mathematical trajectories, boundary stability, and accurate LMMSE/LS water-filling solutions.
+The baseline paper is Z. Zhao et al., [“B-ISAC: Backscatter Integrated
+Sensing and Communication for IoE Applications”](https://arxiv.org/abs/2407.19235).
+The UAV/NTN channel model follows P. Kanani et al., “HAPS-ISAC: Enhancing
+Sensing and Communication in 6G Networks With Advanced MIMO Beamforming”
+(IEEE Open Journal of the Communications Society, 2025).
 
-### Stage 1: Tag Detection
-* **`TagDetection_fig3.m`**: Beampattern of the joint beamforming scheme for tag detection (J.B.D).
-  * **`TagDetection_Fig4a.m` & `TagDetection_Fig4b.m`**: Probability of detection ($P_D$) versus the UE SINR threshold and Transmit Power.
-<img width="992" height="628" alt="Fig 3" src="https://github.com/user-attachments/assets/ede19f1c-ea79-4e4a-bd15-d419839cd418" />
-<img width="582" height="605" alt="Fig 4a" src="https://github.com/user-attachments/assets/ce9ea6ca-2dde-46a7-85a7-45ae42ca5249" />
-<img width="496" height="617" alt="Fig 4b" src="https://github.com/user-attachments/assets/094d1f93-a941-4400-ad25-f6f921140928" />
+## Repository layout
 
-
-  ### Stage 2: Tag Estimation (Least Squares)
-* **`TagEstimation_Fig5.m`**: Beampattern of the joint beamforming scheme for tag estimation by LS (J.B.LS).
-  * **`fig6a_updated.m` & `fig6b_updated.m`**: LS Estimation Error versus UE SINR Threshold ($\gamma_{uth}$) and Transmit Power ($P_T$).
-<img width="822" height="607" alt="Fig 5" src="https://github.com/user-attachments/assets/3fc999bf-e883-4f04-a6a2-2a6cfeed54ed" />
-<img width="711" height="503" alt="fig6a" src="https://github.com/user-attachments/assets/853bfb87-e517-45e2-aaf8-2c41be7dce1b" />
-<img width="718" height="297" alt="Fig 6b" src="https://github.com/user-attachments/assets/62d45c7e-02dc-4457-b98e-2733be2d71cf" />
-
-    
-  ### Stage 3: Tag Estimation (LMMSE)
-* **`fig7_updated.m`**: Beampattern of the joint beamforming scheme for tag estimation via LMMSE (J.B.LMMSE).
-  * **`fig8_updated.m`**: Partial enlargement of the LMMSE beampattern, detailing the precise 126° communication peak and the 45° tag prior bumps.
-  * **`fig9a_updated.m` & `fig9b_updated.m`**: LMMSE Estimation Error versus UE SINR Threshold ($\gamma_{uth}$) and Transmit Power ($P_T$), showing LMMSE's consistent advantage over the LS baseline (Fig. 6) across both trade-offs.
- <img width="710" height="747" alt="Fig 7" src="https://github.com/user-attachments/assets/0fc7d583-3cc5-4fbb-81fa-7a70275a9e65" />
- <img width="875" height="600" alt="Fig 8" src="https://github.com/user-attachments/assets/4fe56141-237c-4b52-a540-3f5bc11891b0" />
- <img width="802" height="275" alt="fig 9a" src="https://github.com/user-attachments/assets/6b36007e-4120-4d0e-891e-6ecd5d47a7ca" />
- <img width="718" height="283" alt="fig 9b" src="https://github.com/user-attachments/assets/4dd192b1-1ab4-4d99-90da-b6e4d46b4767" />
-
-
- ### Stage 4: Communication Enhancement (SCA & Alternating Optimization)
-* **`fig10a.m`** (calls `runAlgorithm2Only.m`): Convergence of Algorithm 2 — the inner SCA loop that linearizes the non-convex AP-SINR constraint, run with the outer auxiliary variable $y$ fixed, across four $(P_T,\gamma_{tth},\gamma_{apth})$ settings.
-  * **`fig10_updated.m`** (calls `runStage3Alg.m`): Convergence of Algorithm 3 — the full outer alternating loop, updating $y$ in closed form around the nested SCA solve.
-  * **`fig11_updated.m`**: Beampattern of the joint beamforming scheme for communication enhancement (J.B.C), balancing a strong UE lobe, a probing lobe toward the tag, and suppressed AP-side interference.
-  * **`fig12_updated.m`**: Achievable UE communication rate versus Transmit Power ($P_T$), plotted across multiple tag-SINR/AP-SINR threshold pairs.
- <img width="647" height="607" alt="fig 10a" src="https://github.com/user-attachments/assets/b4a9dd7f-245c-4e85-b79e-a870dcfea5f3" />
- <img width="561" height="607" alt="fig 10b" src="https://github.com/user-attachments/assets/b2780f3b-e0b5-4e18-b491-7704b7019ab2" />
- <img width="940" height="602" alt="fig11" src="https://github.com/user-attachments/assets/aed25e96-510e-484e-a034-279e1f410135" />
- <img width="897" height="615" alt="fig12" src="https://github.com/user-attachments/assets/27959a45-f67f-4902-8ca8-729704a568bb" />
-
-
-  
-   ## ⚙️ Prerequisites
-To run these scripts, you will need the following installed on your machine:
-* **MATLAB** (Tested on recent versions).
-* **CVX Toolbox:** A package for specifying and solving convex programs. Ensure CVX is properly configured with an SDP solver (like SeDuMi or SDPT3). You can download it from [http://cvxr.com/cvx/](http://cvxr.com/cvx/).
-## 🛠️ Implementation Details & Fixes
- 
-Translating the theoretical equations of the B-ISAC paper into stable MATLAB code requires handling several numerical edge cases. This codebase includes robust mathematical fixes to achieve 1:1 replications:
-1. **Solver Stabilization:** Implemented diagonal loading inside the `trace_inv` objectives to prevent interior-point solvers from failing at tight power boundaries.
-2. **Mathematical Extrapolation:** Replaced flatline interpolation with true `spline` extrapolation to trace the natural physics of the curve when CVX drops points at extreme low-power constraints.
-3. **LMMSE Water-Filling:** Extracted the precise prior delta shift to mathematically bypass CVX rounding errors, guaranteeing the exact side-lobe ripples and peak heights for the analytical baseline. This also required keeping the LMMSE normalization constant *inside* the matrix inverse (Eq. 21) rather than applying it as a post-hoc scalar, unlike the LS case (Eq. 18).
-4. **Direct Matrix Extraction:** Bypassed fragile Rank-1 Cholesky decompositions for the overall signal beampattern to ensure the optimization curve remains stable under high precision demands.
-5. **SCA Warm-Starting (Stage 4):** `runAlgorithm2Only.m` uses threshold-aware initialization so the plotted convergence curve rises smoothly across iterations, matching the paper's visual, instead of starting pre-converged.
-## 🚀 Usage
- 
-Clone the repository and run the scripts directly in MATLAB:
- 
-```bash
-git clone [https://github.com/aaquib1303/B-ISAC-Plots.git](https://github.com/aaquib1303/B-ISAC-Plots.git)
-cd B-ISAC-Plots
+```text
+B-ISAC-Plots/
+├── B-ISAC-Paper/                 # Terrestrial paper implementation scripts
+│   └── plots/                    # Plots for the terrestrial implementation
+├── UAV-NTN/                      # UAV/NTN extension and validation scripts
+│   ├── plots/                    # UAV/NTN plots and diagnostic history
+│   └── results/                  # Saved MATLAB result/workspace files
+└── README.md
 ```
- 
-Open MATLAB, navigate to the folder, and execute any of the .m scripts. Stage 4 scripts (`fig10a.m`, `fig10_updated.m`, `fig11_updated.m`, `fig12_updated.m`) depend on `runStage3Alg.m` and/or `runAlgorithm2Only.m` being on the MATLAB path.
- 
-## 👨‍💻 Author
- 
-Mohammed Aaquibuddin Electronics and Communication Engineering (ECE)
-Visvesvaraya National Institute of Technology (VNIT), Nagpur
-Developed as part of a final-year engineering project focusing on Backscatter communication assisted Integrated Sensing and Communication (B-ISAC) systems.
+
+## Terrestrial B-ISAC paper implementation
+
+The MATLAB scripts in [`B-ISAC-Paper/`](B-ISAC-Paper/) reproduce the paper's
+terrestrial simulations:
+
+| Stage | Scripts | Purpose |
+|---|---|---|
+| Tag detection | `TagDetection_fig3.m`, `TagDetection_Fig4a.m`, `TagDetection_Fig4b.m` | Joint-beamforming beampattern and detection-probability plots |
+| LS tag estimation | `TagEstimation_Fig5.m`, `fig6a_updated.m`, `fig6b_updated.m` | LS beampattern and estimation-error plots |
+| LMMSE tag estimation | `fig7_updated.m`, `fig8_updated.m`, `fig9.m`, `fig9b.m` | LMMSE beampattern, estimation error, and comparison plots |
+| Communication enhancement | `fig10a.m`, `fig10b.m`, `fig11.m`, `fig12.m` | SCA/alternating-optimization convergence, beampattern, and rate plots |
+
+The Stage 3 scripts use `runAlgorithm2Only.m` and `runStage3Alg.m`. The
+available terrestrial plot files are in
+[`B-ISAC-Paper/plots/`](B-ISAC-Paper/plots/).
+
+## UAV/NTN concept and validated P2 pipeline
+
+The extension moves the access point to an aerial platform serving a ground
+backscatter tag and a ground UE. Current validated simulations use UAV
+altitudes of 50 m and 100 m, a 4×4 UPA at 3 GHz, and a Rician channel with
+free-space path loss. These results are not HAPS-altitude simulations.
+
+Use the **validated** channel generator and P2 solver for new Stage 2 runs:
+
+- `generate_NTN_channel_v2.m` — corrected UPA angle convention and tag-link
+  geometry; models tag-to-UE interference as a scalar SISO channel.
+- `solve_P2_reduced.m` — normalized, numerically robust LS solver with an
+  analytic feasibility test and validation against the original SINR
+  constraint.
+- `p2_scaling_check.m` — compares the original and normalized formulations
+  against the closed-form reference.
+- `step2_control_retest.m` — checks the robust solver against the terrestrial
+  paper control case and an NTN regression case.
+- `step3_generator_check.m` — validates the channel-generator corrections.
+- `step4_montecarlo_p2.m` — validated LS error versus transmit power.
+- `step5_montecarlo_gamma.m` — validated LS error versus UE SINR threshold.
+
+The Step 4 and Step 5 scripts compare each solve with a closed-form optimum,
+check feasibility and residuals, and only average points where all channel
+realizations are feasible. Their saved data files are in
+[`UAV-NTN/results/`](UAV-NTN/results/). The measured maximum
+relative errors against the closed form were `1.27e-6` over 1,167 solves for
+Step 4 and `1.37e-5` over 1,707 solves for Step 5.
+
+### Plot previews
+
+Terrestrial plots are stored separately in
+[`B-ISAC-Paper/plots/`](B-ISAC-Paper/plots/):
+
+![Terrestrial LS estimation error versus UE SINR threshold](B-ISAC-Paper/plots/fig6a.png)
+
+UAV/NTN plots are stored in
+[`UAV-NTN/plots/`](UAV-NTN/plots/). These are the validated Monte Carlo
+results for the transmit-power and SINR-threshold sweeps:
+
+![Validated UAV/NTN LS estimation error versus transmit power](UAV-NTN/plots/step4_validated_power_sweep.png)
+
+![Validated UAV/NTN LS estimation error versus UE SINR threshold](UAV-NTN/plots/step5_validated_gamma_sweep.png)
+
+### Diagnostic history
+
+Earlier iterations are retained under [`UAV-NTN/`](UAV-NTN/) for
+reproducibility, but are **not** the recommended pipeline:
+
+- `generate_NTN_channel.m` is the superseded channel-generator version. It is
+  retained for regression checks in `step3_generator_check.m`.
+- `run_P2_MonteCarlo_fig1.m`, `run_P2_MonteCarlo_fig2.m`,
+  `run_P2_MonteCarlo_v1.m`, and `run_P2_MonteCarlo_v5.m` record earlier
+  simulation/diagnostic attempts. In particular, the v5 isotropic-gap plot is
+  solver noise and should not be interpreted as a physical result.
+- The original terrestrial control-test scripts are retained to document the
+  debugging history; use `step2_control_retest.m` for the validated control.
+
+The UAV/NTN figures are in [`UAV-NTN/plots/`](UAV-NTN/plots/). The historical
+v1 power sweep is valid in its isotropic high-power region; its overlapping
+altitude curves there are expected. The validated Step 4 and Step 5 plots
+show the low-power/SINR regimes where the UE constraint binds.
+
+## Requirements
+
+- MATLAB (the project was exercised with MATLAB R2025b).
+- CVX for MATLAB, configured with an SDP solver.
+- SDPT3 is the default solver in the validated pipeline; SeDuMi is used as
+  the alternate solver by the retry ladder in `solve_P2_reduced.m`.
+
+Install and configure CVX before running the optimization scripts. The
+validated Monte Carlo scripts use 30 channel realizations and can take
+several minutes; runtime depends on the machine and solver configuration.
+
+## Running the scripts
+
+Run each script from its project folder so MATLAB can resolve the local
+functions and helper scripts:
+
+```matlab
+cd('B-ISAC-Paper')
+run('TagDetection_fig3.m')
+```
+
+For the UAV/NTN validation sequence:
+
+```matlab
+cd('UAV-NTN')
+run('p2_scaling_check.m')
+run('step2_control_retest.m')
+run('step3_generator_check.m')
+run('step4_montecarlo_p2.m')
+run('step5_montecarlo_gamma.m')
+```
+
+The Step 4 and Step 5 Monte Carlo runs are the longest. They save
+`step4_results.mat` and `step5_results.mat` under `UAV-NTN/results/`.
+
+## Numerical and modeling notes
+
+- Do not rely on a CVX status flag alone. Check the original physical SINR
+  constraint residual after every solve; the NTN-scale coefficients can be
+  smaller than solver feasibility tolerances.
+- The reduced P2 formulation removes cancellation from the original SINR
+  constraint. Its numerical result is checked against that original
+  constraint and against a closed-form reference.
+- The NTN channel uses the array-normal angle convention from the channel
+  model paper: a ground user directly below the platform is broadside.
+- The current NTN trade-off is dominated by the noise-limited UE link. The
+  tag-to-UE reflected-interference term is negligible under the modeled
+  double-path-loss geometry.
+
+## Contributors
+
+Mohammed Aaquibuddin and Swaraj Baswade
+
+Electronics and Communication Engineering, VNIT Nagpur
+
+Final-year project: Integrated Sensing and Communication for Next-Generation
+Networks
